@@ -14,11 +14,12 @@ tasks = []
 # Add a validated task
 def add_task(title, description, due_date):
     # Stop if any input is bad
-    if not (
+    try:
         validate_task_title(title)
-        and validate_task_description(description)
-        and validate_due_date(due_date)
-    ):
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as error:
+        print(f"Error: {error}")
         return
     # Build task dict
     task = {
